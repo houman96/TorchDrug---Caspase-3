@@ -31,6 +31,8 @@ Compounds with reported caspase-3 activity were obtained from BindingDB and cura
 
 The presence of a compound in the source dataset does not independently establish its potency, selectivity, or suitability for therapeutic development.
 
+The training dataset and training scripts are not included in this repository.
+
 ### Environment Setup
 
 The project was developed and tested using:
@@ -40,14 +42,15 @@ The project was developed and tested using:
 * **CUDA Toolkit:** 11.6.2
 * **Environment manager:** Conda
 
-Create the environment using the supplied `environment.yml` file:
+On Linux x86-64, create the environment from the repository root:
 
 ```bash
 conda env create -f environment.yml
-conda activate aihouman
+conda activate torchdrug-caspase3
+python -c 'from importlib.metadata import version; import torch, torch_cluster, torch_scatter; from rdkit import rdBase; print(version("torchdrug"), torch.__version__, torch.version.cuda, torch.cuda.is_available(), rdBase.rdkitVersion)'
 ```
 
-The machine-specific `prefix` line should be removed from `environment.yml` before creating the environment on another system.
+The check prints the TorchDrug version, PyTorch version, CUDA build, GPU availability, and RDKit version. The CUDA build and GPU availability are separate checks. Use Conda to manage this stack. TorchDrug 0.2.1's PyPI metadata names `rdkit-pypi`, `fair-esm`, and `ninja`, which can produce `pip check` warnings even though the Conda packages provide RDKit, ESM, and the Ninja executable.
 
 ### Model Architecture
 
